@@ -727,19 +727,8 @@ window.HB = (() => {
 
   const session = () => user;
 
-  async function placeOrder(order) {
-    if (!order || typeof order !== "object") {
-      throw new Error("Order details are missing.");
-    }
-
-    const newOrder = Object.assign({}, order, {
-      id: order.id || ("o" + Date.now()),
-      created_at: order.created_at || new Date().toISOString(),
-      status: order.status || "new"
-    });
-
-    await create("orders", newOrder);
-    return newOrder;
+  async function placeOrder() {
+    throw new Error("Order storage is disabled. Use WhatsApp checkout.");
   }
 
   return {
