@@ -1105,16 +1105,6 @@ function renderCart(){
     const url=`https://wa.me/${WA}?text=${encodeURIComponent(buildMsg({
       name:d.get("name").trim(),phone:d.get("phone").trim(),address:d.get("address").trim(),notes:(d.get("notes")||"").trim()
     }))}`;
-    try {
-      if (window.HB && typeof window.HB.placeOrder === "function") {
-        window.HB.placeOrder({
-          customer:{name:d.get("name").trim(),phone:d.get("phone").trim(),address:d.get("address").trim(),notes:(d.get("notes")||"").trim()},
-          items:cart.map(i=>({id:i.id,name:byId(i.id)?.n||i.id,qty:i.qty,price:byId(i.id)?.p||0})),
-          totals:{subtotal:sub(),discount:couponOff(),coupon:appliedCoupon?.code||null,delivery:del(),total:total()},
-          status:"new"
-        }).catch(err=>console.warn("Order was not recorded in the dashboard:",err.message));
-      }
-    } catch(err){ console.warn("Order record skipped:",err); }
     closeSheet("orderSheet");
     setTimeout(()=>{ location.href=url; },220);   // no popup-blocker on mobile
     toast("Opening WhatsApp…");
