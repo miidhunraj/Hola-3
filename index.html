@@ -396,6 +396,18 @@ input:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0 0 4px color-
   .mq .track{animation-duration:28s}
 }
 
+/* Hola 3 — cocoa editorial storefront */
+:root{--bg:#faf5eb;--surface:#fffdf7;--surface-2:#efe3d1;--ink:#29170f;--muted:#765d4d;--brand:#e9ad62;--brand-2:#93451f;--line:rgba(73,40,22,.15);--shadow:0 18px 48px #49281620}
+[data-theme=dark]{--bg:#18100c;--surface:#241810;--surface-2:#352419;--ink:#fff0dc;--muted:#cbb39d;--brand:#e9ad62;--brand-2:#ffc482;--line:#ffffff20}
+.topbar{height:68px;border-bottom:1px solid var(--line);backdrop-filter:blur(24px)}.brand{font-size:23px;letter-spacing:-.06em}.bm{border-radius:10px;background:#3b2116;color:#ffe1ae}.topnav a{font-weight:800}
+.hero{isolation:isolate;background:radial-gradient(ellipse at 85% 20%,#824323 0%,transparent 54%),linear-gradient(130deg,#1e100b,#432318);padding:110px 22px 52px;color:#fff5e5}
+.hero h1{font-size:clamp(52px,10vw,116px);letter-spacing:-.075em;line-height:.91;max-width:10ch}.hero h1 em{color:#f6bf79}.hero p{font-size:16px;color:#e6cdb5;max-width:42ch}.hero-cta .btn-p{background:#f5c17d;color:#2b170c;box-shadow:0 8px 30px #0003}.btn{transition:transform .25s,box-shadow .25s}.btn:hover{transform:translateY(-3px);box-shadow:0 8px 22px #44221125}
+.hero-art{min-width:0}.hero-art img{border-radius:32px 32px 100px 32px;aspect-ratio:5/4;transition:opacity .3s;box-shadow:0 30px 70px #0006}.hero-art .tilt{border-radius:32px 32px 100px 32px}.hero-art .sticker{background:#f6bf79;color:#30180d}
+.hola-carousel{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;color:#fff5e5}.hola-carousel button{border:1px solid #ffffff50;border-radius:50%;width:42px;height:42px;color:#fff;background:#ffffff10}.hola-carousel button:hover{background:#ffffff30}.hola-carousel span{font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.h2{font-size:clamp(38px,6vw,70px);letter-spacing:-.065em}.eyebrow{letter-spacing:.22em}.wrap{padding-top:68px;padding-bottom:68px}.mq{background:#e9ad62;color:#32190e}.pick,.card,.slide{border-radius:24px;box-shadow:0 8px 30px #4928160b;transition:box-shadow .25s,transform .25s}.pick:hover,.card:hover{box-shadow:var(--shadow);transform:translateY(-4px)}.pick img{border-radius:18px;aspect-ratio:1/1}.card-in{grid-template-columns:1fr;padding:12px;gap:10px}.card-in img{width:100%;height:auto;aspect-ratio:4/3;border-radius:18px}.card h3{font-size:23px}.card .foot{justify-content:space-between}.addbtn{border-radius:999px}.slide{padding:32px}.slide p{font-size:clamp(22px,3vw,34px)}.sheet{border-radius:28px 28px 0 0}.tabbar{backdrop-filter:blur(24px)}.hero>div:not(.blob){animation:hola-enter .8s both}.hero-art{animation-delay:.15s!important}@keyframes hola-enter{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
+@media(min-width:900px){.hero{min-height:85vh;padding:120px 7vw 75px;grid-template-columns:1fr 1fr;gap:6%}.hero-art img{aspect-ratio:5/6}.wrap{padding:90px 7vw}.card-in{grid-template-columns:1fr}.sheet{border-radius:28px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
 </style>
 </head>
 <body>
@@ -433,6 +445,7 @@ input:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0 0 4px color-
       <img id="heroImg" src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=900&q=85" alt="Freshly baked fudgy brownies">
       <span class="tilt"></span>
       <div class="sticker"><span>made with</span><b>♥</b><span>love</span></div>
+      <div class="hola-carousel" aria-label="Featured desserts"><button type="button" id="heroPrev" aria-label="Previous dessert">←</button><span id="heroCount" aria-live="polite">01 / 03</span><button type="button" id="heroNext" aria-label="Next dessert">→</button></div>
     </div>
   </section>
 
@@ -1390,5 +1403,7 @@ renderSearch();
   }
 })();
 </script>
-</body>
+<script>
+(()=>{const img=document.getElementById('heroImg'),prev=document.getElementById('heroPrev'),next=document.getElementById('heroNext'),count=document.getElementById('heroCount');if(!img||!prev||!next)return;let i=0;let first=img.src;const slides=[{src:first,alt:img.alt},{src:'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=85',alt:'Chocolate layer cake'},{src:'https://images.unsplash.com/photo-1606312619070-d48b4c652a52?auto=format&fit=crop&w=900&q=85',alt:'Chocolate dessert'}];function show(n){if(i===0)slides[0].src=img.src;i=(n+slides.length)%slides.length;img.src=slides[i].src;img.alt=slides[i].alt;count.textContent=String(i+1).padStart(2,'0')+' / 03';}prev.addEventListener('click',()=>show(i-1));next.addEventListener('click',()=>show(i+1));})();
+</script></body>
 </html>
